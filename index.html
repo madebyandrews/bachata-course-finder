@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bachata Course Finder</title>
+<meta name="description" content="Compare online bachata courses by price, personal feedback and what they teach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#E4E4E7; --card:#F7F7F8; --line:#DCDCE0; --ink:#18181B; --muted:#3F3F46; --soft:#56565E; --tag:#E9E9EC; --accent:#A11D14; --accent-dark:#7E160F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  a { color: var(--accent); } a:hover { color: var(--accent-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 28px; }
+  .eyebrow { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 10px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .price-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .price-label strong { color: var(--ink); }
+  input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
+  input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .switches { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 4px 20px; border-top: 1px solid var(--page); padding-top: 4px; overflow-x: auto; scrollbar-width: none; }
+  .switches::-webkit-scrollbar { display: none; }
+  .switches label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  .count { font-size: 15px; font-weight: 600; }
+  .linkbtn { background: none; border: none; padding: 0; min-height: 44px; font: 500 14px Inter, sans-serif; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  select { min-height: 40px; padding: 0 10px; border: 1px solid #D4D4D8; border-radius: 8px; background: var(--card); font: 500 14px Inter, sans-serif; color: var(--ink); }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .row:hover { border-color: #A1A1AA; }
+  .who { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .title { display: flex; align-items: center; gap: 8px; }
+  .title h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+  .flag { display: inline-flex; flex: 0 0 auto; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.14); line-height: 0; }
+  .flag-empty { display: inline-block; flex: 0 0 auto; width: 18px; height: 12px; border: 1px solid #A1A1AA; border-radius: 2px; }
+  .plus { margin-left: -4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .meta { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  .tags { flex: 1 1 240px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .tag { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--tag); color: var(--muted); }
+  .price { flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .amount { font-size: 18px; font-weight: 600; }
+  .amount small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .orig { font-size: 12.5px; color: var(--soft); }
+  .billing { font-size: 12.5px; color: var(--muted); }
+  .links { display: flex; gap: 14px; justify-content: flex-end; }
+  .links a { font-size: 14px; font-weight: 500; min-height: 32px; display: inline-flex; align-items: center; }
+  .empty { background: var(--card); border: 1px dashed #A1A1AA; border-radius: 10px; padding: 32px; text-align: center; font-size: 15px; color: var(--muted); }
+  footer { border-top: 1px solid #D4D4D8; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  footer .col { flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; }
+  footer h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+  footer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  footer .bottom { flex: 1 1 100%; border-top: 1px solid #D4D4D8; padding-top: 16px; }
+  footer .bottom a { font-size: 14px; font-weight: 500; }
+  @media (max-width: 760px) {
+    .wrap { padding: 32px 16px 48px; }
+    h1 { font-size: 30px; }
+    .switches { justify-content: flex-start; gap: 4px 16px; }
+    .price { flex: 1 1 100%; align-items: flex-start; text-align: left; }
+    .links { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Bachata Course Finder</div>
+    <h1>Find an online bachata course that fits you</h1>
+  </header>
+
+  <section class="panel" aria-label="Filters">
+    <div>
+      <label for="price" class="price-label">Up to <strong>NZ$<span id="priceValue">150</span></strong> a month</label>
+      <input id="price" type="range" min="10" max="150" step="5" value="150">
+    </div>
+    <div class="switches">
+      <label><input type="checkbox" id="fPartner">Partnerwork</label>
+      <label><input type="checkbox" id="fSolo">Solo &amp; styling</label>
+      <label><input type="checkbox" id="fFeedback">Personal feedback</label>
+      <label><input type="checkbox" id="fSub">Subscription</label>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div style="display:flex; gap:16px; align-items:baseline">
+      <span class="count" id="count" aria-live="polite"></span>
+      <button type="button" class="linkbtn" id="clear">Clear filters</button>
+    </div>
+    <label class="sort">Sort by
+      <select id="sort">
+        <option value="price">Lowest price</option>
+        <option value="followers">Most followed</option>
+        <option value="alpha">Alphabetical (A–Z)</option>
+        <option value="country">Country</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <footer>
+    <div class="col">
+      <h2>How courses are chosen</h2>
+      <ul>
+        <li>Online courses or memberships</li>
+        <li>Prices must be shown publicly</li>
+        <li>4,000+ Instagram followers on the teacher's own or partnership account</li>
+        <li>Checked to make sure it's a real course worth your time</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>About the prices</h2>
+      <ul>
+        <li>Regular prices only, without sales or introductory offers</li>
+        <li>"From" is the cheapest plan or course on offer</li>
+        <li>Converted to NZ$ at rates from December 2026, so approximate</li>
+        <li>Listings checked December 2026</li>
+      </ul>
+    </div>
+    <div class="bottom"><a href="suggest.html">Suggest a course or report a mistake</a></div>
+  </footer>
+</div>
+
+<script>
+// ---- Course data: edit this list to update the site ----
+// kind: 'month' (subscription), 'one-off', or 'programme' (fixed length, shown per month)
+// work: 'both' | 'partner' | 'solo' | 'ns' (not stated)    cc: country code, '' if unknown
+const COURSES = [
+  { name:'The Dance Dojo', teacher:'Regan Hirose & Harold Rancano', platform:'Own site', work:'both', fb:false, nzd:552, kind:'one-off', orig:'US$299', billing:'One-off · lifetime access', followers:22700, url:'https://thedancedojo.com/product/bachata/', ig:'thedancedojo', cc:'CA' },
+  { name:'VdanceClub', teacher:'19+ artists incl. Korke & Judith', platform:'Own site', work:'both', fb:false, nzd:58, kind:'month', orig:'€350 a year', billing:'Yearly plan only (about NZ$700)', followers:118000, url:'https://vdanceclub.com/', ig:'vdanceclub_official', cc:'ES' },
+  { name:'Bachata Groove Online', teacher:'Daniel & Tom', platform:'Own site', work:'both', fb:false, nzd:58, kind:'month', orig:'€29/month', billing:'Monthly or yearly', followers:75000, url:'https://www.bachataonlinecourse.com/', ig:'danielytom', cc:'ES', from:true },
+  { name:'Ataca & La Alemana Mastery', teacher:'Jorge Burgos & Tanja Kensinger', platform:'Own site', work:'both', fb:false, nzd:55, kind:'month', orig:'US$29.95/month', billing:'Monthly · cancel anytime', followers:897000, url:'https://atacayalemanamastery.com/', ig:'atacaylaalemanaofficial', cc:'US', from:true, alsoOne:true },
+  { name:'Bachata Dance Academy Online', teacher:'Demetrio Rosario & Nicole Thompson', platform:'Own site', work:'both', fb:true, nzd:363, kind:'one-off', orig:'US$197', billing:'Per course · lifetime access', followers:160000, url:'https://bachatadanceacademyonline.com/', ig:'bachatadanceacademy', cc:'US', from:true },
+  { name:'Junior & Carolina', teacher:'Junior & Carolina', platform:'Teachable', work:'both', fb:true, nzd:110, kind:'month', orig:'€55/month', billing:'Monthly membership', followers:64000, url:'https://junior-carolina.teachable.com/', ig:'juniorycarolina', cc:'', alsoOne:true },
+  { name:'Marco y Sara Online', teacher:'Marco & Sara', platform:'App', work:'both', fb:false, nzd:60, kind:'month', orig:'€30/month', billing:'Monthly, 3 or 6 months · no commitment', followers:287000, url:'https://marcoysara.com/', ig:'marcoysaraoficial', cc:'ES' },
+  { name:'Endless Academy', teacher:'Klau & Ros', platform:'Kadens', work:'both', fb:false, nzd:70, kind:'one-off', orig:'€34.99', billing:'Per course', followers:33900, url:'https://klauyros.com/', ig:'klauyros', cc:'ES', from:true },
+  { name:'Bachata Legacy', teacher:'Daniel & Bri', platform:'Own site', work:'both', fb:true, nzd:28, kind:'month', orig:'US$14.97/month', billing:'Monthly', followers:46700, url:'https://bachatalegacy.com/', ig:'danielybriofficial', cc:'', alsoOne:true },
+  { name:'Brenda Liew Online', teacher:'Brenda Liew', platform:'Own site and app', work:'solo', fb:true, nzd:54, kind:'month', orig:'US$29/month', billing:'Monthly, quarterly or yearly', followers:95900, url:'https://www.brendaliewonline.com/', ig:'brendaliewonline', cc:'SG' },
+  { name:'Incognito Dance Online', teacher:'Incognito Dance', platform:'Teachable', work:'both', fb:false, nzd:84, kind:'month', orig:'£35/month', billing:'Monthly', followers:110000, url:'https://incognito.dance/', ig:'incognito_dance', cc:'GB', alsoOne:true },
+  { name:'Pura Academy', teacher:'Melitta Siomos', platform:'Own site', work:'solo', fb:false, nzd:46, kind:'month', orig:'£19/month', billing:'Monthly · no contract', followers:34800, url:'https://puranights.com/online-academy', ig:'melittasiomos', cc:'GB' },
+  { name:'Bachata Basics by Adriana', teacher:'Adriana Drozdowicz', platform:'Skool', work:'solo', fb:true, nzd:72, kind:'month', orig:'US$39/month', billing:'Monthly', followers:14700, url:'https://www.skool.com/bachatabasics', ig:'adriana.bachata', cc:'PL' },
+  { name:'Bachata Musicality by Dmitrii', teacher:'Dmitrii Oleinikov', platform:'Skool', work:'solo', fb:false, nzd:74, kind:'month', orig:'US$40/month', billing:'Monthly', followers:125000, url:'https://www.skool.com/bachatamusicality', ig:'dmitry_dance_oleynikov', cc:'RU' },
+  { name:'Bachata Lovers', teacher:'Regina Gumirova', platform:'Skool', work:'both', fb:true, nzd:50, kind:'month', orig:'US$27/month', billing:'Monthly or yearly', followers:6325, url:'https://www.skool.com/how-to-social-dance-in-14-days-3376', ig:'regina_bachata', cc:'ID', alsoOne:true },
+  { name:'Alonso y Noelia Online', teacher:'Alonso & Noelia', platform:'Kadens', work:'both', fb:false, nzd:140, kind:'month', orig:'€69.99/month', billing:'Monthly', followers:71300, url:'https://alonsoynoeliaonline.com/', ig:'alonsoynoelia', cc:'ES' },
+  { name:'Gero y Migle', teacher:'Gero & Migle', platform:'Kadens', work:'both', fb:false, nzd:60, kind:'month', orig:'€29.99/month', billing:'Monthly · cancel anytime', followers:112000, url:'https://kadens.io/geroymigleoficial', ig:'geroymigleoficial', cc:'ES', from:true, alsoOne:true },
+  { name:'Luis y Andrea', teacher:'Luis & Andrea', platform:'Own site', work:'both', fb:false, nzd:194, kind:'one-off', orig:'€97', billing:'Per course', followers:212000, url:'https://luisyandrea.es/', ig:'luisyandreaoficial', cc:'ES', from:true },
+  { name:'Ronald y Alba', teacher:'Ronald & Alba', platform:'Teachable', work:'ns', fb:false, nzd:28, kind:'month', orig:'€14/month', billing:'Monthly', followers:198000, url:'https://bachatabaile.com/ronald-y-alba-bachata-online/', ig:'ronaldyalba', cc:'ES' },
+  { name:'Udemy (various teachers)', teacher:'Various teachers', platform:'Udemy', work:'both', fb:false, nzd:74, kind:'one-off', orig:'About US$40', billing:'Per course', followers:0, url:'https://www.udemy.com/courses/search/?q=bachata', ig:'', cc:'', about:true },
+  { name:'Level Up Your Dance', teacher:'Jeremy Tang + guest teachers', platform:'Skool', work:'both', fb:false, nzd:63, kind:'month', orig:'US$34/month', billing:'Monthly', followers:20400, url:'https://www.skool.com/levelupyourdance/about', ig:'jeremy.sensualfusionflow', cc:'AU', plus:true },
+  { name:'The Flow Academy', teacher:'Carlos Redondo Jr', platform:'Kadens', work:'both', fb:false, nzd:50, kind:'month', orig:'€24.99/month', billing:'Monthly', followers:13700, url:'https://kadens.io/carlosredondojr', ig:'carlosredondojr', cc:'ES', from:true, alsoOne:true },
+  { name:'Belong in Bachata', teacher:'Gemma Jordan', platform:'Skool', work:'solo', fb:true, nzd:869, perMonth:315, kind:'programme', orig:'A$715 for 12 weeks (NZ$869)', billing:'12-week programme · upfront or 3 payments', followers:4492, url:'https://bachatacoaching.com/', ig:'gemma_jordan', cc:'AU' },
+  { name:'M&N Bachata Dance Academy', teacher:'Michał & Nicki', platform:'Skool', work:'both', fb:true, nzd:63, kind:'month', orig:'US$34/month', billing:'Monthly or yearly', followers:62000, url:'https://www.skool.com/michalynickiacademy/about', ig:'michalynicki', cc:'PL' },
+  { name:'Fuze Dance School', teacher:'Johanna Pellerin', platform:'Skool', work:'both', fb:true, nzd:92, kind:'month', orig:'US$50/month', billing:'Monthly', followers:15200, url:'https://www.skool.com/fuze-dance-school-9332/about', ig:'johannap.official', cc:'US' },
+  { name:'DanceHouse | Bachata', teacher:'Patrick Mozo', platform:'Skool', work:'ns', fb:true, nzd:87, kind:'month', orig:'US$47/month', billing:'Monthly', followers:14400, url:'https://www.skool.com/aether-bachata-styling-9684/about', ig:'patrick.mozo', cc:'US' },
+  { name:'Bachazouk by Masa & Polina', teacher:'Masa & Polina', platform:'Skool', work:'both', fb:false, nzd:72, kind:'month', orig:'US$39/month', billing:'Monthly', followers:26300, url:'https://www.skool.com/bachazouk', ig:'masa_polina_bachazouk', cc:'' },
+  { name:'FeelMotion by Magda Liuzza', teacher:'Magda Liuzza', platform:'Skool', work:'both', fb:true, nzd:90, kind:'month', orig:'US$49/month', billing:'Monthly', followers:121000, url:'https://www.skool.com/feelmotion-2349/about', ig:'magdaliuzza', cc:'IT' },
+  { name:'Bachazouk Official', teacher:'Guest teachers incl. Saúl & Nuri', platform:'Kadens', work:'partner', fb:false, nzd:110, kind:'month', orig:'€54.90/month', billing:'Monthly', followers:16100, url:'https://kadens.io/bachazouk', ig:'bachazouk.official', cc:'ES', alsoOne:true },
+  { name:'Marta Lipska', teacher:'Marta Lipska', platform:'Kadens', work:'solo', fb:true, nzd:65, kind:'month', orig:'US$35/month', billing:'Monthly (Skool community)', followers:24000, url:'https://kadens.io/martalipska', ig:'lipskamarta', cc:'ES', alsoOne:true }
+];
+
+const COUNTRY = { ES:'Spain', US:'the United States', GB:'the United Kingdom', CA:'Canada', PL:'Poland', IT:'Italy', AU:'Australia', SG:'Singapore', ID:'Indonesia (Bali)', RU:'Russia' };
+const WORK_LABEL = { both:'Partnerwork + solo', partner:'Partnerwork', solo:'Solo & styling', ns:'Focus not stated' };
+const UJ = '<polygon points="0,0 2,0 20,12.6 20,14 18,14 0,1.4" fill="#fff"/><polygon points="20,0 20,1.4 2,14 0,14 0,12.6 18,0" fill="#fff"/><rect x="8" width="4" height="14" fill="#fff"/><rect y="5" width="20" height="4" fill="#fff"/><rect x="8.9" width="2.2" height="14" fill="#C8102E"/><rect y="5.9" width="20" height="2.2" fill="#C8102E"/>';
+const FLAGS = {
+  ES:'<rect width="20" height="14" fill="#C60B1E"/><rect y="3.5" width="20" height="7" fill="#FFC400"/>',
+  US:'<rect width="20" height="14" fill="#fff"/><path d="M0 0h20v2H0zM0 4h20v2H0zM0 8h20v2H0zM0 12h20v2H0z" fill="#B22234"/><rect width="9" height="8" fill="#3C3B6E"/>',
+  GB:'<rect width="20" height="14" fill="#012169"/>' + UJ,
+  CA:'<rect width="20" height="14" fill="#fff"/><rect width="5" height="14" fill="#D52B1E"/><rect x="15" width="5" height="14" fill="#D52B1E"/><path d="M10 3l1 1.8 1.2-.5-.4 2.6 1.4-.9.3.9 1.3-.2-.5 1.5.6.4-2.6 1.6.2.9h-2.2v1.6h-.6v-1.6H7.5l.2-.9-2.6-1.6.6-.4-.5-1.5 1.3.2.3-.9 1.4.9-.4-2.6 1.2.5z" fill="#D52B1E"/>',
+  PL:'<rect width="20" height="14" fill="#fff"/><rect y="7" width="20" height="7" fill="#DC143C"/>',
+  IT:'<rect width="20" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#009246"/><rect x="13.33" width="6.67" height="14" fill="#CE2B37"/>',
+  AU:'<rect width="20" height="14" fill="#012169"/><g transform="scale(0.5)">' + UJ + '</g><circle cx="5" cy="10.5" r="1.2" fill="#fff"/><circle cx="15" cy="2.8" r=".8" fill="#fff"/><circle cx="17.6" cy="6" r=".8" fill="#fff"/><circle cx="12.8" cy="6.6" r=".8" fill="#fff"/><circle cx="15" cy="11.4" r=".8" fill="#fff"/>',
+  SG:'<rect width="20" height="14" fill="#fff"/><rect width="20" height="7" fill="#EF3340"/><circle cx="4.2" cy="3.5" r="2.3" fill="#fff"/><circle cx="5.1" cy="3.5" r="2.1" fill="#EF3340"/><circle cx="6.5" cy="2.2" r=".4" fill="#fff"/><circle cx="7.7" cy="3.1" r=".4" fill="#fff"/><circle cx="7.3" cy="4.5" r=".4" fill="#fff"/><circle cx="5.8" cy="4.5" r=".4" fill="#fff"/><circle cx="5.4" cy="3.1" r=".4" fill="#fff"/>',
+  ID:'<rect width="20" height="14" fill="#fff"/><rect width="20" height="7" fill="#CE1126"/>',
+  RU:'<rect width="20" height="14" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/>'
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const fmtFollowers = (n) => !n ? '' : n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, '') + 'k followers' : n + ' followers';
+const countryName = (c) => COUNTRY[c.cc] ? COUNTRY[c.cc].replace(/^the /, '') : 'zzz';
+
+function flagHtml(c) {
+  if (!c.cc) return '<span class="flag-empty" role="img" aria-label="Location not stated" title="Location not stated"></span>';
+  const label = 'Based in ' + COUNTRY[c.cc] + (c.plus ? ', with teachers in other countries' : '');
+  return '<span class="flag" role="img" aria-label="' + esc(label) + '" title="' + esc(label) + '"><svg aria-hidden="true" width="20" height="14" viewBox="0 0 20 14">' + FLAGS[c.cc] + '</svg></span>' +
+    (c.plus ? '<span class="plus" title="Also has teachers in other countries">+</span>' : '');
+}
+
+function rowHtml(c) {
+  const prefix = c.from ? 'from ' : c.about ? 'about ' : '';
+  const shown = c.perMonth || c.nzd;
+  const unit = c.kind === 'one-off' ? '' : ' <small>/month</small>';
+  const meta = [c.teacher, c.platform, fmtFollowers(c.followers)].filter(Boolean).join(' · ');
+  const ig = c.ig ? '<a href="https://www.instagram.com/' + esc(c.ig) + '/" target="_blank" rel="noopener" aria-label="' + esc(c.name) + ' on Instagram (@' + esc(c.ig) + ')">Instagram</a>' : '';
+  return '<article class="row">' +
+    '<div class="who"><div class="title">' + flagHtml(c) + '<h2>' + esc(c.name) + '</h2></div><div class="meta">' + esc(meta) + '</div></div>' +
+    '<div class="tags"><span class="tag">' + WORK_LABEL[c.work] + '</span>' +
+      (c.fb ? '<span class="tag">Feedback</span>' : '') +
+      (c.alsoOne ? '<span class="tag">Also sells one-off courses</span>' : '') + '</div>' +
+    '<div class="price"><div class="amount"><small>' + prefix + '</small>NZ$' + shown + unit + '</div>' +
+      '<div class="orig">' + esc(c.orig) + '</div><div class="billing">' + esc(c.billing) + '</div>' +
+      '<div class="links">' + ig + '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">Visit site</a></div></div>' +
+  '</article>';
+}
+
+function render() {
+  const max = Number($('price').value);
+  $('priceValue').textContent = max;
+  const partner = $('fPartner').checked, solo = $('fSolo').checked, feedback = $('fFeedback').checked, sub = $('fSub').checked;
+  let list = COURSES.filter((c) => {
+    const monthly = c.kind === 'month';
+    if (sub && !monthly) return false;
+    if (monthly && c.nzd > max) return false;
+    if (partner && !(c.work === 'partner' || c.work === 'both')) return false;
+    if (solo && !(c.work === 'solo' || c.work === 'both')) return false;
+    if (feedback && !c.fb) return false;
+    return true;
+  });
+  const sort = $('sort').value;
+  const priceKey = (c) => (c.kind === 'month' ? 0 : 100000) + (c.perMonth || c.nzd);
+  if (sort === 'followers') list.sort((a, b) => b.followers - a.followers);
+  else if (sort === 'alpha') list.sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, '')));
+  else if (sort === 'country') list.sort((a, b) => countryName(a).localeCompare(countryName(b)) || a.name.localeCompare(b.name));
+  else list.sort((a, b) => priceKey(a) - priceKey(b));
+  $('count').textContent = list.length === 1 ? '1 course' : list.length + ' courses';
+  $('list').innerHTML = list.length ? list.map(rowHtml).join('') :
+    '<div class="empty">No courses match all of these. Try raising the price or turning off a filter.</div>';
+}
+
+['price', 'fPartner', 'fSolo', 'fFeedback', 'fSub', 'sort'].forEach((id) => $(id).addEventListener('input', render));
+['fPartner', 'fSolo', 'fFeedback', 'fSub', 'sort'].forEach((id) => $(id).addEventListener('change', render));
+$('clear').addEventListener('click', () => {
+  $('price').value = 150; ['fPartner', 'fSolo', 'fFeedback', 'fSub'].forEach((id) => { $(id).checked = false; }); $('sort').value = 'price'; render();
+});
+render();
+</script>
+</body>
+</html>
