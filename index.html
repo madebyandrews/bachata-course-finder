@@ -21,6 +21,7 @@
   .price-label strong { color: var(--ink); }
   input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
   input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
   .switches { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 4px 20px; border-top: 1px solid var(--page); padding-top: 4px; overflow-x: auto; scrollbar-width: none; }
   .switches::-webkit-scrollbar { display: none; }
   .switches label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; white-space: nowrap; cursor: pointer; }
@@ -89,6 +90,10 @@
       <span class="count" id="count" aria-live="polite"></span>
       <button type="button" class="linkbtn" id="clear">Clear filters</button>
     </div>
+    <div class="controls">
+    <label class="sort">Country
+      <select id="fCountry"><option value="">All countries</option></select>
+    </label>
     <label class="sort">Sort by
       <select id="sort">
         <option value="price">Lowest price</option>
@@ -97,6 +102,7 @@
         <option value="country">Country</option>
       </select>
     </label>
+    </div>
   </div>
 
   <div class="list" id="list"></div>
@@ -206,12 +212,28 @@ function rowHtml(c) {
   '</article>';
 }
 
+// Fill the country list from the courses, A–Z, with how many courses each has
+(() => {
+  const counts = {};
+  COURSES.forEach((c) => { if (c.cc) counts[c.cc] = (counts[c.cc] || 0) + 1; });
+  Object.keys(counts)
+    .sort((a, b) => COUNTRY[a].replace(/^the /, '').localeCompare(COUNTRY[b].replace(/^the /, '')))
+    .forEach((cc) => {
+      const o = document.createElement('option');
+      o.value = cc;
+      o.textContent = COUNTRY[cc].replace(/^the /, '').replace(' (Bali)', '').replace(/^./, (m) => m.toUpperCase()) + ' (' + counts[cc] + ')';
+      $('fCountry').appendChild(o);
+    });
+})();
+
 function render() {
   const max = Number($('price').value);
   $('priceValue').textContent = max;
+  const country = $('fCountry').value;
   const partner = $('fPartner').checked, solo = $('fSolo').checked, feedback = $('fFeedback').checked, sub = $('fSub').checked;
   let list = COURSES.filter((c) => {
     const monthly = c.kind === 'month';
+    if (country && c.cc !== country) return false;
     if (sub && !monthly) return false;
     if (monthly && c.nzd > max) return false;
     if (partner && !(c.work === 'partner' || c.work === 'both')) return false;
@@ -231,9 +253,9 @@ function render() {
 }
 
 ['price', 'fPartner', 'fSolo', 'fFeedback', 'fSub', 'sort'].forEach((id) => $(id).addEventListener('input', render));
-['fPartner', 'fSolo', 'fFeedback', 'fSub', 'sort'].forEach((id) => $(id).addEventListener('change', render));
+['fCountry', 'fPartner', 'fSolo', 'fFeedback', 'fSub', 'sort'].forEach((id) => $(id).addEventListener('change', render));
 $('clear').addEventListener('click', () => {
-  $('price').value = 150; ['fPartner', 'fSolo', 'fFeedback', 'fSub'].forEach((id) => { $(id).checked = false; }); $('sort').value = 'price'; render();
+  $('price').value = 150; ['fPartner', 'fSolo', 'fFeedback', 'fSub'].forEach((id) => { $(id).checked = false; }); $('fCountry').value = ''; $('sort').value = 'price'; render();
 });
 render();
 </script>
